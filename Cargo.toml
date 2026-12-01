@@ -1,0 +1,24 @@
+[package]
+name = "ily_gfs_selfservice"
+description = "Self-service Calagopus server provisioning with operator-managed quotas."
+authors = ["Calagopus Panel Operator"]
+version = "1.1.10"
+edition = { workspace = true }
+
+[dependencies]
+shared = { workspace = true }
+rule-validator = { workspace = true }
+schema-extension-core = { workspace = true }
+async-trait = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+axum = { workspace = true }
+utoipa = { workspace = true }
+utoipa-axum = { workspace = true }
+garde = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+uuid = { workspace = true }
+compact_str = { workspace = true }
+indexmap = { workspace = true }

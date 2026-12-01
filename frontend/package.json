@@ -1,0 +1,23 @@
+{
+	"name": "ily-gfs-selfservice-extension",
+	"private": true,
+	"version": "1.1.10",
+	"type": "module",
+	"main": "src/index.tsx",
+	"types": "src/index.tsx",
+	"scripts": {
+		"test": "node --experimental-strip-types --test src/resourceDefaults.test.ts"
+	},
+	"devDependencies": {
+		"esbuild": "^0.28.2"
+	},
+	"dependencies": {
+		"@mantine/core": "^9.5.1",
+		"@fortawesome/free-solid-svg-icons": "^7.3.1",
+		"@fortawesome/react-fontawesome": "^3.5.0",
+		"react": "^19.2.8",
+		"react-router": "^8.3.0",
+		"zod": "^4.4.3",
+		"shared": "workspace:*"
+	}
+}
