@@ -1,8 +1,8 @@
-# Self-Service Servers 1.1.10
+# Self-Service Servers 1.1.11
 
 ## Calagopus 相容性
 
-此版本的相容宣告為 `panel_version = ">=1.2.9, <1.3.0"`。驗證目標為 Calagopus 1.2.9；後續 1.2.x 可通過版本檢查，但尚未逐版驗證，若面板變更外掛 API，仍可能需要更新外掛。1.2.8 與更舊面板請使用原先對應版本的安裝包。
+此版本的相容宣告為 `panel_version = ">=1.2.9, <1.3.0"`。1.1.11 支援 Calagopus 1.2.11 新增的 Allocation 部署參數，並保留 1.2.9 和 1.2.10 的呼叫方式。自助建立新伺服器時只選用可用的 Allocation。1.2.8 與更舊面板請使用原先對應版本的安裝包。
 
 1.1.10 更新面板相容範圍及 Rust／前端套件版本。外掛識別碼、API、權限、設定與資料庫格式沿用既有版本，沒有新增遷移。實際測試結果見 `VALIDATION-1.1.10.md`。
 
@@ -63,19 +63,19 @@ cargo +1.99.0 test -p ily_gfs_selfservice --lib
 回到此外掛的原始碼目錄後封裝：
 
 ```powershell
-./scripts/package.ps1 -Output './ily_gfs_selfservice-1.1.10.c7s.zip'
+./scripts/package.ps1 -Output './ily_gfs_selfservice-1.1.11.c7s.zip'
 ```
 
-安裝包輸出為 `ily_gfs_selfservice-1.1.10.c7s.zip`，舊安裝包保留。驗證結果與尚未執行的實機驗收項目記錄於 `VALIDATION-1.1.10.md`。
+安裝包輸出為 `ily_gfs_selfservice-1.1.11.c7s.zip`。Calagopus 1.2.9 的歷史驗證結果記錄於 `VALIDATION-1.1.10.md`。
 
 ## 更新已安裝的外掛
 
 Docker heavy：將 `/app/extensions` 對應主機目錄中的舊包移至掃描目錄外備份，將新包以 `ily_gfs_selfservice.c7s.zip` 放入，再重啟面板服務並查看建置日誌。同一外掛只能有一份 ZIP。兩個修復包的完整步驟見 `C:/path/to/Plugins/panel-1.2.9-extension-fixes/更新步驟.md`。
 
-原始碼安裝：將 `ily_gfs_selfservice-1.1.10.c7s.zip` 上傳至 Calagopus 1.2.9 的面板根目錄，在同一目錄執行：
+若使用原始碼安裝，將 `ily_gfs_selfservice-1.1.11.c7s.zip` 上傳至 Calagopus 面板根目錄，再到同一目錄執行下列指令。
 
 ```sh
-panel-rs extensions update ./ily_gfs_selfservice-1.1.10.c7s.zip
+panel-rs extensions update ./ily_gfs_selfservice-1.1.11.c7s.zip
 panel-rs extensions apply
 ```
 

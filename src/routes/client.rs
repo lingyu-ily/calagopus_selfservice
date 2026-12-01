@@ -25,6 +25,36 @@ use std::collections::{HashMap, HashSet};
 use utoipa::ToSchema;
 use utoipa_axum::{router::OpenApiRouter, routes};
 
+// Calagopus 1.2.11 added an optional server UUID for reclaiming Allocations.
+// Select the call signature at compile time. New servers have no Allocations to reclaim.
+trait AllocateForNewServer<Args, ReclaimArg> {
+    type Output;
+
+    fn for_new_server(self, args: Args) -> Self::Output;
+}
+
+impl<F, A, B, C, D, Output> AllocateForNewServer<(A, B, C, D), ()> for F
+where
+    F: FnOnce(A, B, C, D) -> Output,
+{
+    type Output = Output;
+
+    fn for_new_server(self, (state, deployment, node, variables): (A, B, C, D)) -> Output {
+        self(state, deployment, node, variables)
+    }
+}
+
+impl<F, A, B, C, D, Output> AllocateForNewServer<(A, B, C, D), Option<uuid::Uuid>> for F
+where
+    F: FnOnce(A, B, C, D, Option<uuid::Uuid>) -> Output,
+{
+    type Output = Output;
+
+    fn for_new_server(self, (state, deployment, node, variables): (A, B, C, D)) -> Output {
+        self(state, deployment, node, variables, None)
+    }
+}
+
 // Resolve deployment rules for the actual node, preserving the panel's candidate order.
 fn allocation_candidates<T>(
     configurations: &[EggConfiguration],
@@ -488,13 +518,9 @@ mod server_post {
         let mut deployment_variables = HashMap::new();
         for (node, deployment) in &candidates {
             deployment_variables.clear();
-            match NodeAllocation::get_from_deployment(
-                &state,
-                deployment,
-                node,
-                &mut deployment_variables,
-            )
-            .await
+            match NodeAllocation::get_from_deployment
+                .for_new_server((&state.0, deployment, node, &mut deployment_variables))
+                .await
             {
                 Ok((primary, additional))
                     if primary.is_some() && additional.len() == deployment.additional.len() =>

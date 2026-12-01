@@ -2,7 +2,7 @@
 name = "ily_gfs_selfservice"
 description = "Self-service Calagopus server provisioning with operator-managed quotas."
 authors = ["Calagopus Panel Operator"]
-version = "1.1.10"
+version = "1.1.11"
 edition = { workspace = true }
 
 [dependencies]
